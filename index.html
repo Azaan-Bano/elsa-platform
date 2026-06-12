@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Endangered Language Story Archive — AI Research Platform</title>
+  <meta name="description" content="An AI-powered academic platform for preserving, analyzing and documenting endangered language stories, oral histories, and cultural narratives using multi-agent linguistics research.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ─── SIDEBAR ─────────────────────────────────────── -->
+<nav id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-logo">🌐</div>
+    <div class="brand-text">
+      <h1>ELSA Platform</h1>
+      <p>UNESCO Language Archive</p>
+    </div>
+  </div>
+
+  <div class="sidebar-nav">
+    <div class="nav-section-label">Main</div>
+    <div class="nav-item active" data-page="home">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">Home Dashboard</span>
+    </div>
+
+    <div class="nav-section-label" style="margin-top:0.75rem">Archive</div>
+    <div class="nav-item" data-page="stories">
+      <span class="nav-icon">📚</span>
+      <span class="nav-label">Story Archive</span>
+      <span class="nav-badge" id="nav-stories-badge">5</span>
+    </div>
+    <div class="nav-item" data-page="audio">
+      <span class="nav-icon">🎙️</span>
+      <span class="nav-label">Audio Archive</span>
+    </div>
+    <div class="nav-item" data-page="lexicon">
+      <span class="nav-icon">📖</span>
+      <span class="nav-label">Lexicon</span>
+    </div>
+
+    <div class="nav-section-label" style="margin-top:0.75rem">Analysis</div>
+    <div class="nav-item" data-page="workspace">
+      <span class="nav-icon">⚙️</span>
+      <span class="nav-label">Agent Workspace</span>
+    </div>
+    <div class="nav-item" data-page="metadata">
+      <span class="nav-icon">📊</span>
+      <span class="nav-label">Metadata Dashboard</span>
+    </div>
+    <div class="nav-item" data-page="vitality">
+      <span class="nav-icon">🌿</span>
+      <span class="nav-label">Language Vitality</span>
+    </div>
+
+    <div class="nav-section-label" style="margin-top:0.75rem">Research</div>
+    <div class="nav-item" data-page="literature">
+      <span class="nav-icon">📰</span>
+      <span class="nav-label">Literature Repository</span>
+    </div>
+    <div class="nav-item" data-page="report">
+      <span class="nav-icon">📋</span>
+      <span class="nav-label">Research Report</span>
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">☀️ <span>Light</span></button>
+    <button class="sidebar-collapse-btn" id="collapse-btn" onclick="toggleSidebar()">‹</button>
+  </div>
+</nav>
+
+<!-- Mobile overlay -->
+<div class="mobile-overlay" id="mobile-overlay"></div>
+
+<!-- ─── MAIN APP ──────────────────────────────────────── -->
+<main id="app-main">
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <button class="btn btn-ghost" onclick="openMobileSidebar()" style="display:none;padding:0.4rem" id="mobile-menu-btn">☰</button>
+    <div>
+      <div class="topbar-title" id="topbar-page-title">Home Dashboard</div>
+      <div class="topbar-subtitle">Endangered Language Story Archive — AI Research Platform</div>
+    </div>
+    <div class="topbar-actions">
+      <div class="notification-btn tooltip" data-tip="Notifications">
+        🔔
+        <span class="notif-dot"></span>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="navigate('stories')" style="gap:0.35rem">
+        ➕ Add Story
+      </button>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="content-area">
+
+    <!-- ══════════════════════════════════════
+         PAGE: HOME DASHBOARD
+    ══════════════════════════════════════ -->
+    <section class="page active" id="page-home">
+      <div class="page-header">
+        <div>
+          <h2>Research Dashboard</h2>
+          <p>Overview of the Endangered Language Story Archive corpus and agent activity</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-outline btn-sm" onclick="exportDataCSV()">⬇ Export CSV</button>
+          <button class="btn btn-primary btn-sm" onclick="navigate('workspace')">⚙️ Run Analysis</button>
+        </div>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="stats-grid">
+        <div class="stat-card" id="stat-stories" style="--stat-color:#009EDB">
+          <div class="stat-icon">📚</div>
+          <div class="stat-value">0</div>
+          <div class="stat-label">Total Stories</div>
+        </div>
+        <div class="stat-card" id="stat-langs" style="--stat-color:#CCA43B">
+          <div class="stat-icon">🗣️</div>
+          <div class="stat-value">0</div>
+          <div class="stat-label">Languages</div>
+        </div>
+        <div class="stat-card" id="stat-comms" style="--stat-color:#10C98A">
+          <div class="stat-icon">🏘️</div>
+          <div class="stat-value">0</div>
+          <div class="stat-label">Communities</div>
+        </div>
+        <div class="stat-card" id="stat-vocab" style="--stat-color:#A78BFA">
+          <div class="stat-icon">📖</div>
+          <div class="stat-value">0</div>
+          <div class="stat-label">Vocabulary Items</div>
+        </div>
+        <div class="stat-card" id="stat-doc" style="--stat-color:#F472B6">
+          <div class="stat-icon">📊</div>
+          <div class="stat-value">0%</div>
+          <div class="stat-label">Documentation Score</div>
+        </div>
+        <div class="stat-card" id="stat-vit" style="--stat-color:#FB923C">
+          <div class="stat-icon">🌿</div>
+          <div class="stat-value">0%</div>
+          <div class="stat-label">Vitality Score</div>
+        </div>
+      </div>
+
+      <!-- Main content grid -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.25rem;margin-bottom:1.25rem">
+
+        <!-- Recent Uploads -->
+        <div class="card" style="grid-column:span 2">
+          <div class="card-title"><span class="card-icon">📂</span>Recent Uploads</div>
+          <div class="activity-feed" id="recent-uploads">
+            <div class="loading-spinner"><div class="spinner"></div> Loading…</div>
+          </div>
+          <div style="margin-top:1rem">
+            <button class="btn btn-outline btn-sm btn-block" onclick="navigate('stories')">View All Stories →</button>
+          </div>
+        </div>
+
+        <!-- Score Rings -->
+        <div class="card">
+          <div class="card-title"><span class="card-icon">📈</span>Quality Scores</div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:1.5rem;padding:0.5rem 0">
+            <div>
+              <div style="text-align:center;font-size:0.75rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem">Documentation</div>
+              <div id="doc-ring"></div>
+            </div>
+            <div>
+              <div style="text-align:center;font-size:0.75rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem">Vitality</div>
+              <div id="vit-ring"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Agent Activity Feed -->
+      <div class="card">
+        <div class="card-title"><span class="card-icon">🤖</span>Agent Activity Feed</div>
+        <div class="activity-feed" id="agent-feed"></div>
+        <div style="margin-top:1rem">
+          <button class="btn btn-primary btn-sm" onclick="navigate('workspace')">⚙️ Open Agent Workspace →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         PAGE: STORY ARCHIVE
+    ══════════════════════════════════════ -->
+    <section class="page" id="page-stories">
+      <div class="page-header">
+        <div>
+          <h2>Story Archive</h2>
+          <p>Browse, filter and manage documented endangered language stories</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-accent btn-sm" onclick="document.getElementById('add-story-section').scrollIntoView({behavior:'smooth'})">➕ Add Story</button>
+        </div>
+      </div>
+
+      <!-- Search + Filters -->
+      <div class="card" style="margin-bottom:1.25rem">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:1rem;align-items:end">
+          <div class="form-group">
+            <label class="form-label">Search</label>
+            <div class="search-wrapper">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="story-search" class="form-control" placeholder="Search stories…">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-label="Languages">Language</label>
+            <select id="filter-language" class="form-control" data-label="Languages"><option value="">All Languages</option></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Region</label>
+            <select id="filter-region" class="form-control"><option value="">All Regions</option></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Community</label>
+            <select id="filter-community" class="form-control"><option value="">All Communities</option></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Genre</label>
+            <select id="filter-genre" class="form-control"><option value="">All Genres</option></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Sort</label>
+            <select id="story-sort" class="form-control">
+              <option value="date-desc">Newest First</option>
+              <option value="date-asc">Oldest First</option>
+              <option value="title">Title A–Z</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Story Grid -->
+      <div class="stories-grid" id="stories-grid">
+        <div class="loading-spinner"><div class="spinner"></div> Loading stories…</div>
+      </div>
+
+      <hr class="divider" id="add-story-section">
+
+      <!-- Add Story Form -->
+      <div class="card" style="margin-top:1.25rem">
+        <div class="card-title"><span class="card-icon">➕</span>Archive a New Story</div>
+        <form id="add-story-form">
+          <div class="form-grid">
+            <div class="form-group form-full">
+              <label class="form-label">Story Title *</label>
+              <input name="storyTitle" type="text" class="form-control" placeholder="e.g. Sacred Mountain Narratives of the Diné" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Language *</label>
+              <input name="storyLang" type="text" class="form-control" placeholder="e.g. Navajo (Diné Bizaad)" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Community *</label>
+              <input name="storyCommunity" type="text" class="form-control" placeholder="e.g. Diné Nation" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Region / Location</label>
+              <input name="storyRegion" type="text" class="form-control" placeholder="e.g. Shiprock, New Mexico">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Genre</label>
+              <select name="storyGenre" class="form-control">
+                <option>Oral History</option>
+                <option>Folklore/Epic</option>
+                <option>Family Reflections</option>
+                <option>Place-Name Notes</option>
+                <option>Ceremony / Prayer</option>
+                <option>Interview</option>
+                <option>Song / Chant</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Speaker Name</label>
+              <input name="storySpeaker" type="text" class="form-control" placeholder="e.g. Elder Mary Yazzie">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Speaker Age</label>
+              <input name="storyAge" type="number" class="form-control" placeholder="e.g. 72" min="5" max="120">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Gender</label>
+              <select name="storyGender" class="form-control">
+                <option>Female</option>
+                <option>Male</option>
+                <option>Non-binary</option>
+                <option>Prefer not to say</option>
+              </select>
+            </div>
+            <div class="form-group form-full">
+              <label class="form-label">Transcript / Story Text *</label>
+              <textarea name="storyTranscript" class="form-control" style="min-height:140px" placeholder="Paste the story transcript or oral narrative here. Use [Speaker] tags for multiple speakers. Include original language text and translations in parentheses where possible." required></textarea>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;margin-top:1rem">
+            <button type="submit" class="btn btn-primary">📂 Archive Story</button>
+            <button type="reset" class="btn btn-outline">↺ Reset</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         PAGE: AGENT WORKSPACE
+    ══════════════════════════════════════ -->
+    <section class="page" id="page-workspace">
+      <div class="page-header">
+        <div>
+          <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+            <h2>Agent Workspace</h2>
+            <span id="api-status-badge" class="badge badge-warning" style="font-size:0.72rem; padding:0.25rem 0.55rem; border-radius:12px; font-weight:700;">⚠️ Checking Connection...</span>
+          </div>
+          <p>Multi-agent AI pipeline for linguistic analysis — powered by 6 specialist agents</p>
+        </div>
+      </div>
+
+      <!-- Workflow visualization -->
+      <div class="card" style="margin-bottom:1.25rem">
+        <div class="card-title"><span class="card-icon">🔗</span>Agent Workflow Pipeline</div>
+        <div class="workflow-track" id="workflow-track">
+          <div class="workflow-node" id="wf-node-documentation">
+            <div class="workflow-node-circle">🔍</div>
+            <div class="workflow-node-label">Documentation</div>
+          </div>
+          <div class="workflow-connector" id="wf-conn-documentation"></div>
+          <div class="workflow-node" id="wf-node-metadata">
+            <div class="workflow-node-circle">📊</div>
+            <div class="workflow-node-label">Metadata</div>
+          </div>
+          <div class="workflow-connector" id="wf-conn-metadata"></div>
+          <div class="workflow-node" id="wf-node-story">
+            <div class="workflow-node-circle">📖</div>
+            <div class="workflow-node-label">Story Analysis</div>
+          </div>
+          <div class="workflow-connector" id="wf-conn-story"></div>
+          <div class="workflow-node" id="wf-node-archiving">
+            <div class="workflow-node-circle">🛡️</div>
+            <div class="workflow-node-label">Archiving</div>
+          </div>
+          <div class="workflow-connector" id="wf-conn-archiving"></div>
+          <div class="workflow-node" id="wf-node-lexicon">
+            <div class="workflow-node-circle">🔤</div>
+            <div class="workflow-node-label">Lexicon</div>
+          </div>
+          <div class="workflow-connector" id="wf-conn-lexicon"></div>
+          <div class="workflow-node" id="wf-node-supervisor">
+            <div class="workflow-node-circle">👑</div>
+            <div class="workflow-node-label">Supervisor</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analysis Controls -->
+      <div class="card" style="margin-bottom:1.25rem">
+        <div class="card-title"><span class="card-icon">🎯</span>Analysis Target</div>
+        <div style="display:flex;gap:1rem;align-items:flex-end;flex-wrap:wrap">
+          <div class="form-group" style="flex:1;min-width:280px">
+            <label class="form-label">Select Story for Analysis</label>
+            <select id="workspace-story-select" class="form-control"></select>
+          </div>
+          <button class="btn btn-primary btn-lg" id="run-analysis-btn">
+            ⚡ Run Analysis Pipeline
+          </button>
+        </div>
+        <div style="margin-top:0.75rem;font-size:0.78rem;color:var(--text-muted)">
+          ⓘ The pipeline runs 6 specialist agents sequentially. Each agent produces confidence-weighted findings that are synthesized into a final research report.
+        </div>
+      </div>
+
+      <!-- Agent Cards -->
+      <div class="agents-grid" id="agent-cards-grid"></div>
+
+      <!-- Console -->
+      <div class="console-panel">
+        <div class="console-header">
+          <div class="console-dots">
+            <div class="console-dot"></div>
+            <div class="console-dot"></div>
+            <div class="console-dot"></div>
+          </div>
+          <div class="console-title">Agent Output Console — ELSA Research Pipeline</div>
+        </div>
+        <div class="console-body" id="console-body">
+          <div class="log-line log-system">
+            <span class="log-time">[Ready]</span>
+            <span class="log-agent">SYSTEM:</span>
+            <span class="log-text">Select a story and press "Run Analysis Pipeline" to begin multi-agent processing.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Linguistic Theory Reference -->
+      <div class="card" style="margin-top:1.25rem">
+        <div class="card-title"><span class="card-icon">📚</span>Linguistic Theories Powering Each Agent</div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead><tr><th>Agent</th><th>Linguistic Theory</th><th>Key Scholar</th><th>Function</th></tr></thead>
+            <tbody>
+              <tr><td>🔍 Documentation Agent</td><td>Language Documentation & Fieldwork Methodology</td><td>Lüpke (2015)</td><td>Identifies phonological, morphological, and syntactic patterns in transcripts</td></tr>
+              <tr><td>📊 Metadata Agent</td><td>Data Standards & OLAC Metadata Schema</td><td>Jeff Good (2011)</td><td>Classifies sociolinguistic variables: speaker age, gender, region, genre</td></tr>
+              <tr><td>📖 Story Analysis Agent</td><td>Ethnolinguistics & Narrative Analysis</td><td>Woodbury (2011)</td><td>Extracts cultural themes, ideologies, and identity markers from narratives</td></tr>
+              <tr><td>🛡️ Archiving Agent</td><td>Archival Ethics & Community Consent</td><td>Conathan (2011)</td><td>Evaluates ethical archival compliance and access rights</td></tr>
+              <tr><td>🔤 Lexicon Agent</td><td>Computational Lexicography</td><td>Lam et al. (2022)</td><td>Extracts and validates bilingual lexical entries from raw transcripts</td></tr>
+              <tr><td>👑 Research Supervisor</td><td>Holistic Documentation Framework</td><td>Woodbury (2011)</td><td>Synthesizes all agent outputs into a structured academic report</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         PAGE: METADATA DASHBOARD
+    ══════════════════════════════════════ -->
+    <section class="page" id="page-metadata">
+      <div class="page-header">
+        <div>
+          <h2>Metadata Dashboard</h2>
+          <p>Interactive visualizations of corpus distribution and sociolinguistic variables</p>
+        </div>
+      </div>
+
+      <div class="charts-grid" style="margin-bottom:1.25rem">
+        <div class="card">
+          <div class="card-title"><span class="card-icon">🏘️</span>Community Distribution</div>
+          <div id="chart-community" class="chart-container"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="card-icon">🗺️</span>Region Distribution</div>
+          <div id="chart-region" class="chart-container"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="card-icon">📖</span>Story Genre Distribution</div>
+          <div id="chart-genre" class="chart-container"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="card-icon">👤</span>Speaker Age Groups</div>
+          <div id="chart-age" class="chart-container"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="card-icon">⚥</span>Gender Distribution</div>
+          <div id="chart-gender" class="chart-container"></div>
+        </div>
+      </div>
+
+      <!-- Data Table -->
+      <div class="card">
+        <div class="card-title"><span class="card-icon">📋</span>Full Metadata Table</div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr><th>Title</th><th>Language</th><th>Community</th><th>Genre</th><th>Age</th><th>Gender</th><th>Status</th></tr>
+            </thead>
+            <tbody id="meta-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         PAGE: LEXICON DASHBOARD
+    ══════════════════════════════════════ -->
+    <section class="page" id="page-lexicon">
+      <div class="page-header">
+        <div>
+          <h2>Lexicon Dashboard</h2>
+          <p>Dictionary-style vocabulary explorer for all archived endangered languages</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-outline btn-sm" onclick="exportLexiconCSV()">⬇ Export CSV</button>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="card" style="margin-bottom:1.25rem">
+        <div style="display:grid;grid-template-columns:1fr auto auto;gap:1rem;align-items:end">
+          <div class="form-group">
+            <label class="form-label">Search Vocabulary</label>
+            <div class="search-wrapper">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="lex-search" class="form-control" placeholder="Search word, translation, or meaning…">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Language</label>
+            <select id="lex-lang-filter" class="form-control"><option value="">All Languages</option></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lexicon Grid -->
+      <div class="lexicon-grid" id="lexicon-grid"></div>
+
+      <hr class="divider">
+
+      <!-- Add Lexeme Form -->
+      <div class="card" style="margin-top:1.25rem">
+        <div class="card-title"><span class="card-icon">➕</span>Add New Lexeme</div>
+        <form id="add-lexicon-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Word / Morpheme *</label>
+              <input name="lexWord" type="text" class="form-control" placeholder="e.g. Kamuy-nomi" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Part of Speech</label>
+              <select name="lexPos" class="form-control">
+                <option>Noun</option><option>Verb</option><option>Adjective</option><option>Adverb</option>
+                <option>Proper Noun</option><option>Noun Phrase</option><option>Compound Noun</option>
+                <option>Interjection</option><option>Pronoun</option><option>Particle</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Translation *</label>
+              <input name="lexTrans" type="text" class="form-control" placeholder="e.g. Ritual prayers to spirits" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Language</label>
+              <input name="lexLang" type="text" class="form-control" placeholder="e.g. Ainu">
+            </div>
+            <div class="form-group form-full">
+              <label class="form-label">Meaning / Cultural Context</label>
+              <textarea name="lexMeaning" class="form-control" style="min-height:80px" placeholder="Describe the cultural significance and full meaning of this word…"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Community Source</label>
+              <input name="lexComm" type="text" class="form-control" placeholder="e.g. Biratori Ainu">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Example Sentence</label>
+              <input name="lexExample" type="text" class="form-control" placeholder="e.g. Kamuy-nomi a-ki wa…">
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;margin-top:1rem">
+            <button type="submit" class="btn btn-primary">📖 Add Lexeme</button>
+            <button type="reset" class="btn btn-outline">↺ Reset</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         PAGE: LITERATURE REPOSITORY
+    ══════════════════════════════════════ -->
+    <section class="page" id="page-literature">
+      <div class="page-header">
+        <div>
+          <h2>Literature Repository</h2>
+          <p>Core research articles powering the AI agent linguistic theories</p>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="card" style="margin-bottom:1.25rem">
+        <div class="search-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="lit-search" class="form-control" placeholder="Search by title, author, or keywords…">
+        </div>
+      </div>
+
+      <!-- Literature Grid -->
+      <div class="lit-grid" id="lit-grid"></div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         PAGE: LANGUAGE VITALITY
+    ══════════════════════════════════════ -->
+    <section class="page" id="page-vitality">
+      <div class="page-header">
+        <div>
+          <h2>Language Vitality</h2>
+          <p>UNESCO-based endangerment classification for archived languages</p>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem">
+
+        <!-- Language Status Cards -->
+        <div class="card">
+          <div class="card-title"><span class="card-icon">🌿</span>Language Endangerment Status</div>
+          <div id="vitality-languages"></div>
+        </div>
+
+        <!-- Vitality Factor Meter -->
+        <div class="card">
+          <div class="card-title"><span class="card-icon">📊</span>Vitality Factor Analysis</div>
+          <div id="vitality-factor-meter"></div>
+          <div style="margin-top:1rem;padding:0.75rem;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);border-radius:8px;font-size:0.8rem;color:var(--text-secondary)">
+            <strong style="color:var(--warning)">⚠️ Research Caveat:</strong> This pattern may indicate overall corpus-wide trends. Further verification is recommended through direct community consultation before applying any vitality classification to policy decisions.
+          </div>
+        </div>
+
+        <!-- UNESCO Scale Reference -->
+        <div class="card" style="grid-column:span 2">
+          <div class="card-title"><span class="card-icon">📘</span>UNESCO Language Vitality Scale Reference</div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead><tr><th>Category</th><th>Score Range</th><th>Description</th><th>Intergenerational Transmission</th></tr></thead>
+              <tbody>
+                <tr><td><span style="color:#10C98A;font-weight:700">🌿 Safe</span></td><td>80–100</td><td>Language used by all generations</td><td>Full transmission — children learn as mother tongue</td></tr>
+                <tr><td><span style="color:#34D399;font-weight:700">🟡 Vulnerable</span></td><td>60–79</td><td>Most children speak, but restricted domains</td><td>Partial — may not speak outside home</td></tr>
+                <tr><td><span style="color:#F59E0B;font-weight:700">⚠️ Definitely Endangered</span></td><td>40–59</td><td>Children no longer learn as mother tongue</td><td>Interrupted — parents speak but not to children</td></tr>
+                <tr><td><span style="color:#F97316;font-weight:700">🔴 Severely Endangered</span></td><td>20–39</td><td>Grandparents speak; parents may understand</td><td>Severely disrupted — grandparent generation only</td></tr>
+                <tr><td><span style="color:#EF4444;font-weight:700">💀 Critically Endangered</span></td><td>0–19</td><td>Youngest speakers are grandparents or older</td><td>Near complete loss — ceremonial use only</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         PAGE: AUDIO ARCHIVE
+    ══════════════════════════════════════ -->
+    <section class="page" id="page-audio">
+      <div class="page-header">
+        <div>
+          <h2>Audio Archive</h2>
+          <p>Oral recordings, chants, and spoken language documentation</p>
+        </div>
+      </div>
+
+      <!-- Audio Grid -->
+      <div class="audio-grid" id="audio-grid" style="margin-bottom:1.25rem"></div>
+
+      <!-- Add Audio Form -->
+      <div class="card">
+        <div class="card-title"><span class="card-icon">➕</span>Register a New Audio Recording</div>
+        <form id="add-audio-form">
+          <div class="form-grid">
+            <div class="form-group form-full">
+              <label class="form-label">Recording Title *</label>
+              <input name="audioTitle" type="text" class="form-control" placeholder="e.g. Elder Morning Prayer Recitation" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Language *</label>
+              <input name="audioLang" type="text" class="form-control" placeholder="e.g. Ainu" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Community</label>
+              <input name="audioComm" type="text" class="form-control" placeholder="e.g. Biratori Ainu">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Speaker Name</label>
+              <input name="audioSpeaker" type="text" class="form-control" placeholder="e.g. Elder Kimura">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Genre</label>
+              <select name="audioGenre" class="form-control">
+                <option>Oral History</option><option>Ceremonial Speech</option>
+                <option>Epic Poetry</option><option>Song / Chant</option>
+                <option>Interview/Conversation</option><option>Narrative</option>
+              </select>
+            </div>
+            <div class="form-group form-full">
+              <label class="form-label">Access Notes / Ethical Restrictions</label>
+              <textarea name="audioNotes" class="form-control" placeholder="Describe any access restrictions or community consent requirements…"></textarea>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;margin-top:1rem">
+            <button type="submit" class="btn btn-primary">🎙️ Register Recording</button>
+            <button type="reset" class="btn btn-outline">↺ Reset</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         PAGE: RESEARCH REPORT
+    ══════════════════════════════════════ -->
+    <section class="page" id="page-report">
+      <div class="page-header">
+        <div>
+          <h2>Research Report</h2>
+          <p>AI-generated academic analysis report with cautious, evidence-based language</p>
+        </div>
+      </div>
+
+      <!-- Report Controls -->
+      <div class="report-controls card" style="margin-bottom:1.25rem;flex-wrap:wrap;gap:1rem">
+        <div class="form-group" style="flex:1;min-width:280px;margin:0">
+          <label class="form-label">Select Analyzed Story</label>
+          <select id="report-select" class="form-control"></select>
+        </div>
+        <div style="display:flex;gap:0.75rem;align-items:flex-end;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="exportReportPDF()">🖨️ Print / PDF</button>
+          <button class="btn btn-outline" onclick="exportReportDOCX()">📄 Export DOCX</button>
+          <button class="btn btn-outline" onclick="exportDataCSV()">📊 Export CSV</button>
+          <button class="btn btn-accent" onclick="navigate('workspace')" title="Analyze a story first">⚙️ Run Agent Analysis</button>
+        </div>
+      </div>
+
+      <!-- Report Output -->
+      <div id="report-output">
+        <div class="empty-state card">
+          <div class="empty-icon">📋</div>
+          <h3>No Report Generated Yet</h3>
+          <p>Select a story and run the Agent Workspace analysis pipeline to generate a full research report.</p>
+          <button class="btn btn-primary" onclick="navigate('workspace')" style="margin-top:1rem">⚙️ Go to Agent Workspace</button>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /content-area -->
+</main><!-- /app-main -->
+
+<!-- ─── MODALS ────────────────────────────────────────── -->
+<!-- Story Detail Modal -->
+<div class="modal-overlay" id="story-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:500;align-items:center;justify-content:center;padding:1rem">
+  <div style="background:var(--bg-card-solid);border:1px solid var(--border);border-radius:var(--radius-xl);padding:2rem;max-width:680px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg)">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.25rem">
+      <h3 id="modal-title" style="font-size:1.1rem;font-weight:800;color:var(--text-primary);line-height:1.3;max-width:90%"></h3>
+      <button onclick="closeModal()" style="background:none;border:none;font-size:1.3rem;color:var(--text-muted);cursor:pointer;flex-shrink:0;padding:0 0.25rem">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- Notifications -->
+<div id="notification-container"></div>
+
+<!-- Script -->
+<script src="app.js"></script>
+<script>
+  // Show mobile menu button on small screens
+  function checkMobile() {
+    const btn = document.getElementById('mobile-menu-btn');
+    if (btn) btn.style.display = window.innerWidth <= 768 ? 'flex' : 'none';
+  }
+  window.addEventListener('resize', checkMobile);
+  checkMobile();
+</script>
+</body>
+</html>
